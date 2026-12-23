@@ -1,0 +1,9 @@
+{
+  "include": ["补货", "免费游戏"],
+  "exclude": ["已出", "求购"],
+  "feeds": [
+    {"name": "示例论坛", "url": "https://example.com/rss.xml",
+     "include": ["补货", "DMIT", "抽奖"], "exclude": ["已出"]},
+    {"name": "示例博客（全收）", "url": "https://example.org/feed/", "include": []}
+  ]
+}

@@ -1,0 +1,20 @@
+services:
+  rss-bot:
+    build: .
+    container_name: weiruan-rss-bot
+    restart: unless-stopped
+    environment:
+      TG_BOT_TOKEN: "${TG_BOT_TOKEN:-}"
+      TG_CHAT_ID: "${TG_CHAT_ID:-}"
+      NTFY_SERVER: "${NTFY_SERVER:-https://ntfy.sh}"
+      NTFY_TOPIC: "${NTFY_TOPIC:-}"
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_PORT: "${SMTP_PORT:-465}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASSWORD: "${SMTP_PASSWORD:-}"
+      MAIL_FROM: "${MAIL_FROM:-}"
+      MAIL_TO: "${MAIL_TO:-}"
+      POLL_INTERVAL: "900"
+    volumes:
+      - ./config.json:/app/config.json:ro
+      - ./data:/app/data
